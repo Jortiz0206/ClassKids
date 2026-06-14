@@ -1,73 +1,85 @@
-# Welcome to your Lovable project
+# ClassKids - Sistema de Seguimiento Académico y Control Escolar 🚀🍃
 
-## Project info
+## 📝 Descripción del Proyecto
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+**ClassKids** es una solución tecnológica integral diseñada para optimizar la gestión académica, el control de asistencia y el seguimiento del rendimiento estudiantil en instituciones de educación infantil y primaria. El sistema actúa como un puente de comunicación y control para administradores y docentes, permitiendo centralizar la información escolar y tomar acciones preventivas a través de un módulo de alertas automáticas.
 
-## How can I edit this code?
+Este proyecto ha sido desarrollado como parte del proceso formativo en el programa tecnológico de **Análisis y Desarrollo de Software (ADSO)** en el SENA.
 
-There are several ways of editing your application.
+---
 
-**Use Lovable**
+## 📐 Marco Metodológico
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Para el ciclo de vida del desarrollo de ClassKids se aplicaron metodologías ágiles y marcos de trabajo modernos:
 
-Changes made via Lovable will be committed automatically to this repo.
+###Marco de Trabajo:** *Scrum** para la división del proyecto en Sprints y entregas funcionales.
+* **Gestión de Requisitos:** Creación de **Historias de Usuario (User Stories)** para definir el comportamiento del sistema desde la perspectiva del docente.
+* **Priorización:** Aplicación de la metodología **MoSCoW** para asegurar la entrega del Producto Mínimo Viable (MVP).
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 🛠️ Tecnologías Utilizadas
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+El sistema implementa una arquitectura conectada de forma directa y segura:
 
-Follow these steps:
+* **Frontend (Interfaz de Usuario):** React, TypeScript, Vite, Tailwind CSS y componentes de shadcn-ui.
+* **Backend (Servidor API):** FastAPI (Python) para mapear y consultar las tablas de forma directa.
+* **Base de Datos:** Supabase (PostgreSQL), con disparadores (triggers) y políticas de seguridad (RLS).
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+---
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+## 📂 Estructura del Repositorio
 
-# Step 3: Install the necessary dependencies.
-npm i
+```text
+├── 📁 supabase/            # Configuración de base de datos y políticas RLS
+├── 📁 src/                 # Código fuente del Frontend (React + TypeScript)
+│   ├── 📁 components/      # Componentes visuales (Tablas, Diálogos, Tarjetas)
+│   ├── 📁 contexts/        # Contexto de autenticación global (AuthContext)
+│   └── 📁 integrations/    # Conexión y cliente de Supabase
+├── 📁 docs/                # Documentación técnica y archivos del proyecto
+└── 📄 main.py              # Archivo principal del Backend (FastAPI) con las rutas listas
+💻 Instrucciones de Ejecución Local
+Prerrequisitos
+Es necesario contar con:
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+Node.js & npm
+
+Python 3.10 o superior
+
+Paso 1: Encender el Backend (Python + FastAPI)
+Abre la terminal en la carpeta raíz del proyecto e instala las librerías:
+
+Bash
+
+
+pip install fastapi uvicorn pydantic[email] supabase
+Inicia el servidor de Python:
+
+Bash
+
+
+py -m uvicorn main:app --reload
+Documentación: Revisa las rutas del sistema ingresando a: http://127.0.0.1:8000/docs
+
+Paso 2: Encender el Frontend (React)
+Abre una segunda pestaña en tu terminal (sin apagar la de Python) e instala los paquetes:
+
+Bash
+
+
+npm install
+Inicia el entorno visual:
+
+Bash
+
+
 npm run dev
-```
+Ver la aplicación: Abre tu navegador en la dirección: http://localhost:5173
 
-**Edit a file directly in GitHub**
+## Autores y Créditos
+Proyecto desarrollado por:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Faloon Johanna Ortiz 
+Alejandra Guio
+Yan Lanos
+- Aprendiz ADSO, Servicio Nacional de Aprendizaje (SENA)
