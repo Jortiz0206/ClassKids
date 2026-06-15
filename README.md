@@ -1,85 +1,147 @@
-# ClassKids - Sistema de Seguimiento Académico y Control Escolar 🚀🍃
+# ClassKids - Sistema de Seguimiento Académico y Control Escolar 🚀📚
 
 ## 📝 Descripción del Proyecto
 
-**ClassKids** es una solución tecnológica integral diseñada para optimizar la gestión académica, el control de asistencia y el seguimiento del rendimiento estudiantil en instituciones de educación infantil y primaria. El sistema actúa como un puente de comunicación y control para administradores y docentes, permitiendo centralizar la información escolar y tomar acciones preventivas a través de un módulo de alertas automáticas.
+**ClassKids** es una solución tecnológica diseñada para optimizar la gestión académica, el control de asistencia y el seguimiento del rendimiento estudiantil en instituciones de educación infantil y primaria.
 
-Este proyecto ha sido desarrollado como parte del proceso formativo en el programa tecnológico de **Análisis y Desarrollo de Software (ADSO)** en el SENA.
+El sistema permite centralizar la información escolar, facilitar la gestión administrativa y apoyar la toma de decisiones mediante alertas automáticas que ayudan a identificar situaciones que requieren seguimiento oportuno.
+
+Este proyecto fue desarrollado como parte del proceso formativo del programa **Análisis y Desarrollo de Software (ADSO)** del **Servicio Nacional de Aprendizaje (SENA)**.
 
 ---
 
 ## 📐 Marco Metodológico
 
-Para el ciclo de vida del desarrollo de ClassKids se aplicaron metodologías ágiles y marcos de trabajo modernos:
+Para el desarrollo de ClassKids se aplicaron metodologías ágiles y prácticas modernas de gestión de proyectos:
 
-###Marco de Trabajo:** *Scrum** para la división del proyecto en Sprints y entregas funcionales.
-* **Gestión de Requisitos:** Creación de **Historias de Usuario (User Stories)** para definir el comportamiento del sistema desde la perspectiva del docente.
-* **Priorización:** Aplicación de la metodología **MoSCoW** para asegurar la entrega del Producto Mínimo Viable (MVP).
+* **Marco de trabajo:** Scrum para la organización del proyecto en Sprints y entregas incrementales.
+* **Gestión de requisitos:** Uso de Historias de Usuario (User Stories) para definir funcionalidades desde la perspectiva de los usuarios.
+* **Priorización:** Aplicación de la metodología MoSCoW para identificar y desarrollar las funcionalidades esenciales del Producto Mínimo Viable (MVP).
 
 ---
 
 ## 🛠️ Tecnologías Utilizadas
 
-El sistema implementa una arquitectura conectada de forma directa y segura:
+### Frontend
 
-* **Frontend (Interfaz de Usuario):** React, TypeScript, Vite, Tailwind CSS y componentes de shadcn-ui.
-* **Backend (Servidor API):** FastAPI (Python) para mapear y consultar las tablas de forma directa.
-* **Base de Datos:** Supabase (PostgreSQL), con disparadores (triggers) y políticas de seguridad (RLS).
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+* shadcn/ui
+
+### Backend
+
+* FastAPI (Python)
+
+### Base de Datos
+
+* Supabase (PostgreSQL)
+* Triggers
+* Políticas de Seguridad (RLS)
 
 ---
 
-## 📂 Estructura del Repositorio
+## 📂 Estructura del Proyecto
 
 ```text
-├── 📁 supabase/            # Configuración de base de datos y políticas RLS
-├── 📁 src/                 # Código fuente del Frontend (React + TypeScript)
-│   ├── 📁 components/      # Componentes visuales (Tablas, Diálogos, Tarjetas)
-│   ├── 📁 contexts/        # Contexto de autenticación global (AuthContext)
-│   └── 📁 integrations/    # Conexión y cliente de Supabase
-├── 📁 docs/                # Documentación técnica y archivos del proyecto
-└── 📄 main.py              # Archivo principal del Backend (FastAPI) con las rutas listas
-💻 Instrucciones de Ejecución Local
-Prerrequisitos
-Es necesario contar con:
+ClassKids/
+├── public/                 # Recursos estáticos
+├── src/                    # Código fuente del Frontend
+│   ├── components/         # Componentes reutilizables
+│   ├── contexts/           # Contextos globales de la aplicación
+│   ├── integrations/       # Configuración y cliente de Supabase
+│   ├── pages/              # Vistas principales
+│   └── services/           # Servicios y llamadas a APIs
+├── supabase/               # Configuración de base de datos
+├── main.py                 # Backend FastAPI
+├── package.json
+└── README.md
+```
 
-Node.js & npm
+---
 
-Python 3.10 o superior
+## 💻 Instalación y Ejecución Local
 
-Paso 1: Encender el Backend (Python + FastAPI)
-Abre la terminal en la carpeta raíz del proyecto e instala las librerías:
+### Prerrequisitos
 
-Bash
+Asegúrate de tener instalado:
 
+* Node.js y npm
+* Python 3.10 o superior
+* Git
 
+---
+
+### 1️⃣ Ejecutar el Backend
+
+Instala las dependencias necesarias:
+
+```bash
 pip install fastapi uvicorn pydantic[email] supabase
-Inicia el servidor de Python:
+```
 
-Bash
+Inicia el servidor:
 
-
+```bash
 py -m uvicorn main:app --reload
-Documentación: Revisa las rutas del sistema ingresando a: http://127.0.0.1:8000/docs
+```
 
-Paso 2: Encender el Frontend (React)
-Abre una segunda pestaña en tu terminal (sin apagar la de Python) e instala los paquetes:
+Accede a la documentación interactiva:
 
-Bash
+```text
+http://127.0.0.1:8000/docs
+```
 
+---
 
+### 2️⃣ Ejecutar el Frontend
+
+Instala las dependencias:
+
+```bash
 npm install
-Inicia el entorno visual:
+```
 
-Bash
+Inicia el entorno de desarrollo:
 
-
+```bash
 npm run dev
-Ver la aplicación: Abre tu navegador en la dirección: http://localhost:5173
+```
 
-## Autores y Créditos
+Abre la aplicación en:
+
+```text
+http://localhost:5173
+```
+
+---
+
+## ✨ Funcionalidades Principales
+
+* Gestión de estudiantes.
+* Control de asistencia.
+* Registro y seguimiento académico.
+* Administración de usuarios.
+* Alertas automáticas.
+* Consulta de información académica.
+* Gestión centralizada de datos escolares.
+
+---
+
+## 👥 Equipo de Desarrollo
+
 Proyecto desarrollado por:
 
-Faloon Johanna Ortiz 
-Alejandra Guio
-Yan Lanos
-- Aprendiz ADSO, Servicio Nacional de Aprendizaje (SENA)
+* Faloon Johanna Ortiz
+* Alejandra Guio
+* Yan Lanos
+
+**Programa:** Análisis y Desarrollo de Software (ADSO)
+**Institución:** Servicio Nacional de Aprendizaje (SENA)
+
+---
+
+## 📄 Licencia
+
+Este proyecto fue desarrollado con fines académicos como parte del proceso de formación ADSO del SENA.

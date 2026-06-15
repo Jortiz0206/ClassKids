@@ -9,7 +9,6 @@ import { Mail, Lock, ArrowRight } from "lucide-react";
 import logoC from "@/assets/logo-ClassKids.png";
 
 const Auth = () => {
-  const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -19,30 +18,17 @@ const Auth = () => {
     e.preventDefault();
     setLoading(true);
 
-    if (isLogin) {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) {
-        toast.error(error.message === "Invalid login credentials"
-          ? "Credenciales inválidas"
-          : error.message === "Email not confirmed"
-          ? "Confirma tu email antes de iniciar sesión"
-          : error.message);
-      }
-    } else {
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: { emailRedirectTo: window.location.origin },
-      });
-      if (error) {
-        toast.error(error.message);
-      } else {
-        toast.success("Cuenta creada. Revisa tu correo para confirmar tu email.");
-        setIsLogin(true);
-      }
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      toast.error(error.message === "Invalid login credentials"
+        ? "Credenciales inválidas"
+        : error.message === "Email not confirmed"
+        ? "Confirma tu email antes de iniciar sesión"
+        : error.message);
     }
     setLoading(false);
   };
+
 
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,7 +81,7 @@ const Auth = () => {
             <img src={logoC} alt="ClassKids" className="w-14 h-14 mx-auto rounded-xl" />
             <h1 className="text-2xl font-bold text-foreground">ClassKids</h1>
             <p className="text-sm text-muted-foreground">
-              {isLogin ? "Inicia sesión en tu cuenta" : "Crea tu cuenta de docente"}
+              Inicia sesión en tu cuenta
             </p>
           </div>
 
@@ -115,23 +101,22 @@ const Auth = () => {
               </div>
             </div>
 
-            {isLogin && (
-              <button type="button" onClick={() => setShowReset(true)} className="text-xs text-primary hover:underline">
-                ¿Olvidaste tu contraseña?
-              </button>
-            )}
+            <button type="button" onClick={() => setShowReset(true)} className="text-xs text-primary hover:underline">
+              ¿Olvidaste tu contraseña?
+            </button>
 
             <Button type="submit" className="w-full gap-2" disabled={loading}>
-              {loading ? "Cargando..." : isLogin ? "Iniciar sesión" : "Crear cuenta"}
+              {loading ? "Cargando..." : "Iniciar sesión"}
               <ArrowRight className="w-4 h-4" />
             </Button>
           </form>
 
           <div className="text-center">
-            <button type="button" onClick={() => setIsLogin(!isLogin)} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-              {isLogin ? "¿No tienes cuenta? Regístrate" : "¿Ya tienes cuenta? Inicia sesión"}
-            </button>
+            <p className="text-xs text-muted-foreground">
+              Las cuentas son creadas por el administrador. Si necesitas acceso, contacta a la coordinación de tu institución.
+            </p>
           </div>
+
         </CardContent>
       </Card>
     </div>
